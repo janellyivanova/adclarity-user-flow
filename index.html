@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdClarity — Onboarding User Flow</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background: #F3F4F8;
+      color: #111827;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .header-left h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.2px;
+    }
+    .header-left p {
+      font-size: 11.5px;
+      color: #6B7280;
+      margin-top: 2px;
+    }
+    .legend {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #374151;
+      font-weight: 500;
+    }
+    .lswatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Canvas ── */
+    .canvas-wrap {
+      overflow-x: auto;
+      padding: 36px 32px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    svg text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-left">
+    <h1>AdClarity — Personalized Onboarding &amp; Configured Workspace</h1>
+    <p>User Flow · All User Types · PRD v1.0</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item">
+      <div class="lswatch" style="background:#EEF2FF;border:1.5px solid #4F46E5;"></div>
+      All Users
+    </div>
+    <div class="legend-item">
+      <div class="lswatch" style="background:#FFFBEB;border:1.5px solid #D97706;"></div>
+      Self-Service Only
+    </div>
+    <div class="legend-item">
+      <div class="lswatch" style="background:#ECFDF5;border:1.5px solid #059669;"></div>
+      Enterprise / Brand Only
+    </div>
+    <div class="legend-item">
+      <div class="lswatch" style="background:#F9FAFB;border:1.5px dashed #9CA3AF;"></div>
+      Edge Case
+    </div>
+    <div class="legend-item">
+      <div class="lswatch" style="background:#FEF3C7;border:1.5px solid #F59E0B;"></div>
+      Decision Point
+    </div>
+  </div>
+</div>
+
+<!-- ══ DIAGRAM ══════════════════════════════════════════════════════════════════ -->
+<div class="canvas-wrap">
+<svg width="1200" height="1450" viewBox="0 0 1200 1450"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <!-- Arrow markers -->
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#6B7280"/>
+    </marker>
+    <marker id="arr-ind" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-ss" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-ent" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+    <marker id="arr-edge" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#9CA3AF"/>
+    </marker>
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#00000014"/>
+    </filter>
+  </defs>
+
+  <!-- ████████████████████████████████████████████████████████████
+       BACKGROUND LANE — faint center column guide
+  ████████████████████████████████████████████████████████████ -->
+  <rect x="458" y="0" width="284" height="1450" rx="0" fill="#E8EBF5" opacity="0.35"/>
+
+  <!-- Section zone labels (faint) -->
+  <text x="24" y="70" font-size="10" fill="#C4C9D8" font-weight="700"
+        letter-spacing="1.2" text-anchor="start">ENTRY</text>
+  <text x="24" y="590" font-size="10" fill="#C4C9D8" font-weight="700"
+        letter-spacing="1.2" text-anchor="start">BRANCH</text>
+  <text x="24" y="820" font-size="10" fill="#C4C9D8" font-weight="700"
+        letter-spacing="1.2" text-anchor="start">BUILD</text>
+  <text x="24" y="1060" font-size="10" fill="#C4C9D8" font-weight="700"
+        letter-spacing="1.2" text-anchor="start">DESTINATION</text>
+
+  <!-- Horizontal dividers -->
+  <line x1="0" y1="552" x2="1200" y2="552" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="6,4"/>
+  <line x1="0" y1="780" x2="1200" y2="780" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="6,4"/>
+  <line x1="0" y1="1020" x2="1200" y2="1020" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       START NODE
+  ████████████████████████████████████████████████████████████ -->
+  <circle cx="600" cy="52" r="26" fill="#111827" filter="url(#shadow)"/>
+  <text x="600" y="56" text-anchor="middle" dominant-baseline="middle"
+        font-size="12" font-weight="700" fill="white" letter-spacing="0.3">START</text>
+
+  <!-- START → Step 1 -->
+  <line x1="600" y1="78" x2="600" y2="108" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 1 — WELCOME SCREEN
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=110, h=72 → bottom=182 -->
+  <rect x="470" y="110" width="260" height="72" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- Step badge -->
+  <rect x="480" y="118" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="129" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 1</text>
+  <!-- Title -->
+  <text x="600" y="148" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Welcome Screen</text>
+  <!-- Sub -->
+  <text x="600" y="168" text-anchor="middle" font-size="11" fill="#6366F1"
+        font-style="italic">Identical for all users · No branching</text>
+
+  <!-- Step 1 → Step 2 -->
+  <line x1="600" y1="182" x2="600" y2="212" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 2 — FIND YOUR BRAND
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=214, h=110 → bottom=324 -->
+  <rect x="470" y="214" width="260" height="110" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="480" y="222" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="233" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 2</text>
+  <text x="600" y="254" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Find Your Brand</text>
+  <text x="600" y="272" text-anchor="middle" font-size="10.5" fill="#4338CA">
+    Search → auto-detects industry + competitor set
+  </text>
+  <text x="600" y="288" text-anchor="middle" font-size="10.5" fill="#4338CA">
+    Review, edit, confirm · Add more brands (optional)
+  </text>
+  <!-- Sub note -->
+  <text x="600" y="308" text-anchor="middle" font-size="10" fill="#818CF8"
+        font-style="italic">Self-Service: resolves via main domain</text>
+
+  <!-- Multiple-brands loop arrow (right side of step 2) -->
+  <path d="M 730,244 C 774,244 778,258 778,270 C 778,286 774,310 730,316"
+        fill="none" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="5,3"
+        marker-end="url(#arr-ind)"/>
+  <text x="782" y="262" font-size="9.5" fill="#6366F1" font-style="italic"
+        text-anchor="start">+ brand</text>
+
+  <!-- Step 2 → Step 3 -->
+  <line x1="600" y1="324" x2="600" y2="354" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 3 — COMPANY TYPE & ROLE
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=356, h=72 → bottom=428 -->
+  <rect x="470" y="356" width="260" height="72" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="480" y="364" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="375" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 3</text>
+  <text x="600" y="396" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Company Type &amp; Role</text>
+  <text x="600" y="414" text-anchor="middle" font-size="10.5" fill="#4338CA"
+        font-style="italic">Per-user · Never inherited from account</text>
+
+  <!-- Step 3 → Step 4 -->
+  <line x1="600" y1="428" x2="600" y2="458" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 4 — GOALS (OPTIONAL)
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=460, h=72 → bottom=532 -->
+  <rect x="470" y="460" width="260" height="72" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="480" y="468" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="479" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 4</text>
+  <text x="600" y="500" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Goals</text>
+  <text x="600" y="518" text-anchor="middle" font-size="10.5" fill="#4338CA"
+        font-style="italic">Select up to 3 · Skippable → default config</text>
+
+  <!-- Step 4 → Decision 1 -->
+  <line x1="600" y1="532" x2="600" y2="562" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       DECISION 1 — SELF-SERVICE USER?
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Diamond center: (600, 600). Points ±65 wide, ±34 tall -->
+  <!-- Top(600,566) Right(665,600) Bottom(600,634) Left(535,600) -->
+  <polygon points="600,566 668,600 600,634 532,600"
+           fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="600" y="595" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#92400E">Self-Service</text>
+  <text x="600" y="609" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#92400E">User?</text>
+
+  <!-- YES label (right path) -->
+  <text x="680" y="591" font-size="10" font-weight="700" fill="#D97706"
+        text-anchor="start">YES →</text>
+  <!-- NO label (down path) -->
+  <text x="605" y="650" font-size="10" font-weight="700" fill="#4F46E5">NO (skip Step 5)</text>
+
+  <!-- YES arrow: right point → Step 5 (right column) -->
+  <path d="M 668,600 H 752 V 654" stroke="#D97706" stroke-width="1.5" fill="none"
+        marker-end="url(#arr-ss)"/>
+
+  <!-- NO path: bottom → straight down (bypass) to Step 6 top -->
+  <!-- We'll draw this as a path that goes left then down to avoid collision -->
+  <path d="M 600,634 V 785" stroke="#4F46E5" stroke-width="1.5" fill="none"
+        stroke-dasharray="6,3" marker-end="url(#arr-ind)"/>
+  <!-- Small label on bypass line -->
+  <rect x="490" y="698" width="100" height="18" rx="9" fill="#EEF2FF"
+        stroke="#4F46E5" stroke-width="1"/>
+  <text x="540" y="710" text-anchor="middle" font-size="9.5" fill="#4F46E5"
+        font-weight="600">Skip Step 5</text>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 5 — CHANNEL & MARKET (SELF-SERVICE ONLY)
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: x=752 (right column), y=654, w=242, h=80 → bottom=734 -->
+  <rect x="752" y="654" width="242" height="80" rx="8"
+        fill="#FFFBEB" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+  <!-- SS-only badge -->
+  <rect x="762" y="662" width="112" height="16" rx="8" fill="#D97706"/>
+  <text x="818" y="673" text-anchor="middle" dominant-baseline="middle"
+        font-size="9" font-weight="700" fill="white" letter-spacing="0.2">STEP 5 · SELF-SERVICE</text>
+  <text x="873" y="698" text-anchor="middle" font-size="14" font-weight="700"
+        fill="#78350F">Channel &amp; Market</text>
+  <text x="873" y="716" text-anchor="middle" font-size="10.5" fill="#B45309"
+        font-style="italic">Select within package allowance</text>
+
+  <!-- Step 5 → back to Step 6 (via path going down-left) -->
+  <path d="M 873,734 V 762 H 730" stroke="#D97706" stroke-width="1.5" fill="none"
+        marker-end="url(#arr-ss)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 6 — BUILDING WORKSPACE
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=785, h=90 → bottom=875 -->
+  <rect x="470" y="785" width="260" height="90" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="480" y="793" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="804" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 6</text>
+  <text x="600" y="828" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Building Workspace</text>
+  <!-- Sub items -->
+  <text x="600" y="846" text-anchor="middle" font-size="10" fill="#4338CA">
+    Dashboards · Reports · Groups · Alerts · AI context
+  </text>
+  <text x="600" y="862" text-anchor="middle" font-size="10" fill="#818CF8"
+        font-style="italic">Per user, per brand — fully independent</text>
+
+  <!-- Step 6 → Step 7 -->
+  <line x1="600" y1="875" x2="600" y2="905" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 7 — COMPETITIVE SNAPSHOT
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: y=907, h=90 → bottom=997 -->
+  <rect x="470" y="907" width="260" height="90" rx="8"
+        fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="480" y="915" width="48" height="16" rx="8" fill="#4F46E5"/>
+  <text x="504" y="926" text-anchor="middle" dominant-baseline="middle"
+        font-size="9.5" font-weight="700" fill="white" letter-spacing="0.3">STEP 7</text>
+  <text x="600" y="950" text-anchor="middle" font-size="14.5" font-weight="700"
+        fill="#1E1B4B">Competitive Snapshot</text>
+  <text x="600" y="968" text-anchor="middle" font-size="10" fill="#4338CA">
+    SOV rank · Channel mix shift · What changed
+  </text>
+  <text x="600" y="984" text-anchor="middle" font-size="10" fill="#818CF8"
+        font-style="italic">Activation moment · Brand switcher if multiple brands</text>
+
+  <!-- Step 7 → Decision 2 -->
+  <line x1="600" y1="997" x2="600" y2="1027" stroke="#6B7280" stroke-width="1.5"
+        marker-end="url(#arr)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       DECISION 2 — USER TYPE
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Diamond center: (600, 1064). Points: (600,1030)(668,1064)(600,1098)(532,1064) -->
+  <polygon points="600,1030 672,1064 600,1098 528,1064"
+           fill="#FEF3C7" stroke="#374151" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="600" y="1059" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#374151">User</text>
+  <text x="600" y="1073" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#374151">Type?</text>
+
+  <!-- Left label: Enterprise/Brand -->
+  <text x="520" y="1052" text-anchor="end" font-size="9.5" font-weight="700"
+        fill="#059669">← Enterprise</text>
+  <text x="520" y="1063" text-anchor="end" font-size="9.5" font-weight="700"
+        fill="#059669">/ Brand</text>
+
+  <!-- Right label: Self-Service -->
+  <text x="680" y="1058" text-anchor="start" font-size="9.5" font-weight="700"
+        fill="#D97706">Self-Service →</text>
+
+  <!-- Enterprise path: left point → left → down → Step 8a -->
+  <path d="M 528,1064 H 360 V 1140" stroke="#059669" stroke-width="1.5" fill="none"
+        marker-end="url(#arr-ent)"/>
+
+  <!-- SS path: right point → right → down → Step 8b -->
+  <path d="M 672,1064 H 870 V 1140" stroke="#D97706" stroke-width="1.5" fill="none"
+        marker-end="url(#arr-ss)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 8a — PERSONALIZED DASHBOARD (ENTERPRISE/BRAND)
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: x=230, y=1140, w=260, h=104 → bottom=1244 -->
+  <rect x="230" y="1140" width="260" height="104" rx="8"
+        fill="#ECFDF5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <!-- Badge -->
+  <rect x="240" y="1148" width="140" height="16" rx="8" fill="#059669"/>
+  <text x="310" y="1159" text-anchor="middle" dominant-baseline="middle"
+        font-size="9" font-weight="700" fill="white"
+        letter-spacing="0.2">ENTERPRISE / BRAND ONLY</text>
+  <!-- Title -->
+  <text x="360" y="1184" text-anchor="middle" font-size="13.5" font-weight="700"
+        fill="#064E3B">Personalized Dashboard</text>
+  <!-- Details -->
+  <text x="360" y="1202" text-anchor="middle" font-size="10" fill="#065F46">
+    Full Competitive Overview template
+  </text>
+  <text x="360" y="1218" text-anchor="middle" font-size="10" fill="#065F46">
+    1 dashboard per country · 12-month default
+  </text>
+  <text x="360" y="1234" text-anchor="middle" font-size="9.5" fill="#34D399"
+        font-style="italic">Reports · Groups · Alerts · AI context ready</text>
+
+  <!-- Step 8a → END -->
+  <line x1="360" y1="1244" x2="360" y2="1294" stroke="#059669" stroke-width="1.5"
+        marker-end="url(#arr-ent)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP 8b — ADCLARITY HOME + COMPETITIVE CONTEXT (SELF-SERVICE)
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Box: x=740, y=1140, w=260, h=104 → bottom=1244 -->
+  <rect x="740" y="1140" width="260" height="104" rx="8"
+        fill="#FFFBEB" stroke="#D97706" stroke-width="2" filter="url(#shadow)"/>
+  <!-- Badge -->
+  <rect x="750" y="1148" width="100" height="16" rx="8" fill="#D97706"/>
+  <text x="800" y="1159" text-anchor="middle" dominant-baseline="middle"
+        font-size="9" font-weight="700" fill="white"
+        letter-spacing="0.2">SELF-SERVICE</text>
+  <!-- Title -->
+  <text x="870" y="1184" text-anchor="middle" font-size="13.5" font-weight="700"
+        fill="#78350F">AdClarity Home</text>
+  <text x="870" y="1200" text-anchor="middle" font-size="11" font-weight="700"
+        fill="#92400E">+ Competitive Context</text>
+  <!-- Details -->
+  <text x="870" y="1218" text-anchor="middle" font-size="10" fill="#B45309">
+    No dashboard asset · Snapshot is primary value
+  </text>
+  <text x="870" y="1234" text-anchor="middle" font-size="9.5" fill="#F59E0B"
+        font-style="italic">Reports · Groups · Alerts ready</text>
+
+  <!-- Step 8b → END -->
+  <line x1="870" y1="1244" x2="870" y2="1294" stroke="#D97706" stroke-width="1.5"
+        marker-end="url(#arr-ss)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       END NODES
+  ████████████████████████████████████████████████████████████ -->
+  <!-- END-a (Enterprise) -->
+  <circle cx="360" cy="1320" r="28" fill="#059669" filter="url(#shadow)"/>
+  <text x="360" y="1324" text-anchor="middle" dominant-baseline="middle"
+        font-size="11" font-weight="700" fill="white" letter-spacing="0.3">END</text>
+  <text x="360" y="1366" text-anchor="middle" font-size="10.5" fill="#059669"
+        font-weight="600">Enterprise workspace ready</text>
+
+  <!-- END-b (Self-Service) -->
+  <circle cx="870" cy="1320" r="28" fill="#D97706" filter="url(#shadow)"/>
+  <text x="870" y="1324" text-anchor="middle" dominant-baseline="middle"
+        font-size="11" font-weight="700" fill="white" letter-spacing="0.3">END</text>
+  <text x="870" y="1366" text-anchor="middle" font-size="10.5" fill="#D97706"
+        font-weight="600">Self-Service workspace ready</text>
+
+  <!-- ████████████████████████████████████████████████████████████
+       EDGE CASES — RIGHT SIDE (x=980+)
+  ████████████████████████████████████████████████████████████ -->
+
+  <!-- EC Header -->
+  <text x="1000" y="198" font-size="9.5" fill="#9CA3AF" font-weight="700"
+        letter-spacing="1" text-anchor="middle">EDGE CASES</text>
+  <line x1="945" y1="205" x2="1055" y2="205" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- EC1 — Brand not found -->
+  <rect x="950" y="214" width="210" height="58" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="960" y="230" font-size="10" font-weight="700" fill="#374151">
+    Brand not found
+  </text>
+  <text x="960" y="246" font-size="9.5" fill="#6B7280">Prompt manual entry of name or</text>
+  <text x="960" y="259" font-size="9.5" fill="#6B7280">domain → re-run detection</text>
+  <!-- Connector from Step 2 right (730,268) → EC1 -->
+  <path d="M 730,258 H 946" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC2 — No industry mapped -->
+  <rect x="950" y="284" width="210" height="58" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="960" y="300" font-size="10" font-weight="700" fill="#374151">
+    No industry category mapped
+  </text>
+  <text x="960" y="316" font-size="9.5" fill="#6B7280">Field stays empty · User selects</text>
+  <text x="960" y="329" font-size="9.5" fill="#6B7280">manually · Flow never blocked</text>
+  <!-- Connector from Step 2 right (730,290) → EC2 -->
+  <path d="M 730,280 Q 840,280 946,313" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC3 — No competitors detected -->
+  <rect x="950" y="354" width="210" height="58" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="960" y="370" font-size="10" font-weight="700" fill="#374151">
+    No competitors detected
+  </text>
+  <text x="960" y="386" font-size="9.5" fill="#6B7280">Empty searchable field shown ·</text>
+  <text x="960" y="399" font-size="9.5" fill="#6B7280">Never a dead end · Add manually</text>
+  <!-- Connector from Step 2 right (730,315) → EC3 -->
+  <path d="M 730,315 Q 840,315 946,383" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC4 — User skips Goals -->
+  <rect x="950" y="460" width="210" height="58" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="960" y="476" font-size="10" font-weight="700" fill="#374151">
+    User skips Goals step
+  </text>
+  <text x="960" y="492" font-size="9.5" fill="#6B7280">System applies default workspace</text>
+  <text x="960" y="505" font-size="9.5" fill="#6B7280">configuration · Flow continues</text>
+  <!-- Connector from Step 4 right (730,496) → EC4 -->
+  <path d="M 730,496 H 946" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC5 — Package limits (SS only) -->
+  <rect x="950" y="654" width="210" height="70" rx="6"
+        fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="960" y="670" font-size="10" font-weight="700" fill="#78350F">
+    SS Package limits
+  </text>
+  <text x="960" y="686" font-size="9.5" fill="#92400E">Allowed: selectable</text>
+  <text x="960" y="699" font-size="9.5" fill="#92400E">Excluded: shown locked + upsell</text>
+  <text x="960" y="712" font-size="9.5" fill="#B45309"
+        font-style="italic">Competitor data visible in locked state</text>
+  <!-- Connector from Step 5 right (994,694) → EC5 left edge... Step 5 ends at x=994 -->
+  <path d="M 994,694 H 946" stroke="#D97706" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-ss)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       EDGE CASES — LEFT SIDE
+  ████████████████████████████████████████████████████████████ -->
+
+  <!-- EC Header Left -->
+  <text x="200" y="198" font-size="9.5" fill="#9CA3AF" font-weight="700"
+        letter-spacing="1" text-anchor="middle">EDGE CASES</text>
+  <line x1="145" y1="205" x2="255" y2="205" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- EC-L1 — Two users same brand -->
+  <rect x="30" y="214" width="210" height="72" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="40" y="231" font-size="10" font-weight="700" fill="#374151">
+    Two users, same brand
+  </text>
+  <text x="40" y="247" font-size="9.5" fill="#6B7280">No conflict · Each user gets</text>
+  <text x="40" y="260" font-size="9.5" fill="#6B7280">their own independent workspace</text>
+  <text x="40" y="273" font-size="9.5" fill="#9CA3AF"
+        font-style="italic">Nothing shared or merged</text>
+  <!-- Connector from Step 2 left (470,258) → EC-L1 right (240,250) -->
+  <path d="M 470,264 H 244" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC-L2 — Multiple brands -->
+  <rect x="30" y="330" width="210" height="72" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="40" y="347" font-size="10" font-weight="700" fill="#374151">
+    Multiple brands added
+  </text>
+  <text x="40" y="363" font-size="9.5" fill="#6B7280">Full workspace built per brand</text>
+  <text x="40" y="376" font-size="9.5" fill="#6B7280">Land on first brand selected</text>
+  <text x="40" y="389" font-size="9.5" fill="#9CA3AF"
+        font-style="italic">Others via sidebar + brand switcher</text>
+  <!-- Connector from Step 2 left (470,300) → EC-L2 right (240,366) -->
+  <path d="M 470,308 Q 350,308 244,366" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC-L3 — User skips brand identity -->
+  <rect x="30" y="460" width="210" height="72" rx="6"
+        fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="40" y="477" font-size="10" font-weight="700" fill="#374151">
+    User skips identity step
+  </text>
+  <text x="40" y="493" font-size="9.5" fill="#6B7280">Proceeds with detected data</text>
+  <text x="40" y="506" font-size="9.5" fill="#6B7280">Empty competitor set if unresolved</text>
+  <text x="40" y="519" font-size="9.5" fill="#9CA3AF"
+        font-style="italic">Can fill from workspace later</text>
+  <!-- Connector from Step 2 left (470,370) → EC-L3 -->
+  <path d="M 470,382 Q 310,382 244,496" stroke="#9CA3AF" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-edge)"/>
+
+  <!-- EC-L4 — SS upsell in Snapshot -->
+  <rect x="30" y="900" width="210" height="80" rx="6"
+        fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5,3"
+        filter="url(#shadow)"/>
+  <text x="40" y="917" font-size="10" font-weight="700" fill="#78350F">
+    SS: Channel upsell in Snapshot
+  </text>
+  <text x="40" y="933" font-size="9.5" fill="#92400E">All 5 channels always shown</text>
+  <text x="40" y="946" font-size="9.5" fill="#92400E">Unowned = locked + crown icon</text>
+  <text x="40" y="959" font-size="9.5" fill="#B45309">Competitor data visible in locked</text>
+  <text x="40" y="972" font-size="9.5" fill="#B45309"
+        font-style="italic">Deliberate conversion driver</text>
+  <!-- Connector from Step 7 left (470,952) → EC-L4 right (240,940) -->
+  <path d="M 470,952 H 244" stroke="#D97706" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-ss)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       SNAPSHOT DETAIL PANEL (below step 7, right) — data points
+  ████████████████████████████████████████████████████████████ -->
+  <rect x="752" y="907" width="242" height="130" rx="8"
+        fill="#F0FDF4" stroke="#6EE7B7" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="762" y="923" font-size="9.5" font-weight="700" fill="#065F46"
+        letter-spacing="0.5">SNAPSHOT DATA POINTS</text>
+  <line x1="762" y1="929" x2="984" y2="929" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="762" y="944" font-size="9.5" fill="#047857">• SOV ranking &amp; spend (anchor metric)</text>
+  <text x="762" y="958" font-size="9.5" fill="#047857">• Competitors' channel mix shift (vs. prev. Q)</text>
+  <text x="762" y="972" font-size="9.5" fill="#047857">• What changed — last 30 days (event cards)</text>
+  <text x="762" y="988" font-size="9.5" fill="#059669"
+        font-style="italic">Channels: Display · Video · Social · CTV · Linear</text>
+  <text x="762" y="1002" font-size="9.5" fill="#059669"
+        font-style="italic">Edit control to change brand/competitor set</text>
+  <text x="762" y="1016" font-size="9" fill="#6EE7B7"
+        font-style="italic">Persistent in Brand + Advertiser report homepages</text>
+  <!-- Connector from Step 7 right (730,952) → panel left (752,972) -->
+  <path d="M 730,952 H 748" stroke="#6EE7B7" stroke-width="1" fill="none"
+        stroke-dasharray="4,3" marker-end="url(#arr-ent)"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       WORKSPACE BUILD DETAIL PANEL (right of step 6)
+  ████████████████████████████████████████████████████████████ -->
+  <rect x="752" y="785" width="242" height="110" rx="8"
+        fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="762" y="801" font-size="9.5" font-weight="700" fill="#4C1D95"
+        letter-spacing="0.5">WORKSPACE BUILD INCLUDES</text>
+  <line x1="762" y1="807" x2="984" y2="807" stroke="#A78BFA" stroke-width="1"/>
+  <text x="762" y="822" font-size="9.5" fill="#5B21B6">• Dashboards (Full Competitive Overview)</text>
+  <text x="762" y="836" font-size="9.5" fill="#5B21B6">• Saved reports (Brand + Advertiser types)</text>
+  <text x="762" y="850" font-size="9.5" fill="#5B21B6">• Saved groups: "My Competitors"</text>
+  <text x="762" y="864" font-size="9.5" fill="#5B21B6">• Competitor alerts + sidebar favorites</text>
+  <text x="762" y="878" font-size="9.5" fill="#5B21B6">• AI assistant seeded with brand context</text>
+  <text x="762" y="892" font-size="9" fill="#8B5CF6"
+        font-style="italic">Self-Service: no dashboard asset created</text>
+  <!-- Connector from Step 6 right (730,830) → panel left (752,840) -->
+  <path d="M 730,830 H 748" stroke="#A78BFA" stroke-width="1" fill="none"
+        stroke-dasharray="4,3"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       STEP COUNTER TRACK (left rail)
+  ████████████████████████████████████████████████████████████ -->
+  <!-- Vertical track line -->
+  <line x1="450" y1="110" x2="450" y2="997" stroke="#E5E7EB" stroke-width="1"
+        stroke-dasharray="3,3"/>
+  <!-- Step tick marks -->
+  <line x1="445" y1="146" x2="455" y2="146" stroke="#4F46E5" stroke-width="2"/>
+  <line x1="445" y1="264" x2="455" y2="264" stroke="#4F46E5" stroke-width="2"/>
+  <line x1="445" y1="392" x2="455" y2="392" stroke="#4F46E5" stroke-width="2"/>
+  <line x1="445" y1="496" x2="455" y2="496" stroke="#4F46E5" stroke-width="2"/>
+  <line x1="445" y1="600" x2="455" y2="600" stroke="#F59E0B" stroke-width="2"/>
+  <line x1="445" y1="830" x2="455" y2="830" stroke="#4F46E5" stroke-width="2"/>
+  <line x1="445" y1="952" x2="455" y2="952" stroke="#4F46E5" stroke-width="2"/>
+
+  <!-- ████████████████████████████████████████████████████████████
+       FOOTER NOTE
+  ████████████████████████████████████████████████████████████ -->
+  <rect x="300" y="1400" width="600" height="36" rx="8" fill="#F3F4F6"/>
+  <text x="600" y="1422" text-anchor="middle" font-size="10" fill="#6B7280">
+    AdClarity Personalized Onboarding PRD · User Flow · One flow for all user types · Account type is invisible to the user
+  </text>
+
+</svg>
+</div>
+
+</body>
+</html>
